@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Photo Fixer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">📸</div>
+            <h1>Form Photo Fixer</h1>
+            <p>Prepare your photos and signatures for online applications.</p>
+        </header>
+
+        <main>
+
+            <section class="card">
+                <h2>1. Choose Form Preset</h2>
+
+                <select id="preset">
+                    <option value="exam">Exam Form A - 3.5 × 4.5 cm</option>
+                    <option value="passport">Passport Photo - 3.5 × 4.5 cm</option>
+                    <option value="small">Small Application Photo - 2 × 2 cm</option>
+                    <option value="custom">Custom Size</option>
+                </select>
+
+                <div id="customSettings" class="custom-settings hidden">
+                    <div class="field">
+                        <label for="customWidth">Width (cm)</label>
+                        <input type="number" id="customWidth" min="1" max="15" value="3.5">
+                    </div>
+
+                    <div class="field">
+                        <label for="customHeight">Height (cm)</label>
+                        <input type="number" id="customHeight" min="1" max="15" value="4.5">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="sizeLimit">Maximum file size (KB)</label>
+                    <input type="number" id="sizeLimit" min="5" max="10000" value="50">
+                </div>
+
+                <p class="hint">Presets are sample settings. Always verify the requirements of your application.</p>
+            </section>
+
+            <section class="card">
+                <h2>2. Upload Photo</h2>
+
+                <label class="upload-box" for="photoInput">
+                    <span>📷</span>
+                    <strong>Choose Photo</strong>
+                    <small>JPG, PNG or WebP</small>
+                </label>
+
+                <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>
+
+                <div class="preview-area">
+                    <img id="photoPreview" alt="Photo preview">
+                    <div id="faceGuide" class="face-guide hidden"></div>
+                </div>
+
+                <p id="photoInfo" class="info">No photo selected.</p>
+            </section>
+
+            <section class="card">
+                <h2>3. Upload Signature</h2>
+
+                <label class="upload-box" for="signatureInput">
+                    <span>✍️</span>
+                    <strong>Choose Signature</strong>
+                    <small>JPG, PNG or WebP</small>
+                </label>
+
+                <input type="file" id="signatureInput" accept="image/jpeg,image/png,image/webp" hidden>
+
+                <div class="preview-area signature-area">
+                    <img id="signaturePreview" alt="Signature preview">
+                </div>
+
+                <p id="signatureInfo" class="info">No signature selected.</p>
+            </section>
+
+            <section class="card">
+                <h2>4. Prepare Your Files</h2>
+
+                <div class="settings-summary">
+                    <p>Required dimensions: <strong id="dimensionText">413 × 531 pixels</strong></p>
+                    <p>Maximum file size: <strong id="limitText">50 KB</strong></p>
+                </div>
+
+                <button id="processBtn" class="primary-btn">
+                    Process Photo
+                </button>
+
+                <p id="statusMessage" class="status"></p>
+
+                <div id="resultSection" class="hidden">
+                    <h3>Processed Photo</h3>
+                    <img id="resultPreview" alt="Processed photo preview">
+
+                    <p id="resultInfo" class="info"></p>
+
+                    <button id="downloadPhotoBtn" class="download-btn">
+                        Download Photo
+                    </button>
+
+                    <h3 class="signature-result-title">Processed Signature</h3>
+                    <img id="signatureResult" alt="Processed signature preview">
+
+                    <p id="signatureResultInfo" class="info"></p>
+
+                    <button id="downloadSignatureBtn" class="download-btn">
+                        Download Signature
+                    </button>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Form Photo Fixer | Your images are processed locally in your browser.</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
